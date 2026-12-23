@@ -99,21 +99,29 @@ for f in ("style.css","app.js"): (OUT/f).write_text((ROOT/"site"/f).read_text())
 index = []
 for i,(g,s,t,(text,source)) in enumerate(PAGES):
     text = re.sub(r"\A\s*# .*\n","",text)
-    body = f"<h1>{t}</h1>"+render(text)+f'<p class="src"><a href="{source}">View the source on GitHub</a></p><div class="pager">'
-    if i: body += f'<a href="{PAGES[i-1][1]}.html">Previous: {PAGES[i-1][2]}</a>'
-    if i+1<len(PAGES): body += f'<a class="next" href="{PAGES[i+1][1]}.html">Next: {PAGES[i+1][2]}</a>'
+    body = f"<h1>{t}</h1>"+render(text)+f'<p class="src"><a href="{source}">View the source on GitHub</a></p><div class="pager" aria-label="Pages">'
+    for j,cls,label in ((i-1,"prev","Previous"),(i+1,"next","Next")):
+        if 0<=j<len(PAGES): body += f'<a class="{cls}" rel="{cls}" href="{PAGES[j][1]}.html"><small>{label}</small><b>{PAGES[j][2]}</b></a>'
     (OUT/f"{s}.html").write_text(page(s,t,body+"</div>"))
     index.append({"u":s+".html","t":t,"x":re.sub(r"\s+"," ",html.unescape(re.sub("<.*?>"," ",render(text))))})
 
 home = '''<section class="hero"><div><h1>Android for the R36S and its clones</h1>
 <p>andr36oid is Android 11 firmware for RK3326 handhelds, with a controller-first interface and Linux game systems on the same card.</p>
-<p><a class="btn" href="install.html">Install andr36oid</a> <a href="consoles.html">Check your console</a></p></div>
-<div class="console"><div class="screen" aria-live="polite"><strong id="sys">Android</strong><span id="desc">Apps, emulators and the Yasaburō launcher.</span></div>
-<div class="keys"><button data-s="0" aria-pressed="true">Android</button><button data-s="1" aria-pressed="false">Linux</button></div></div></section>
-<h2>What do you need?</h2><ul class="tasks">
-<li><a href="install.html">Set up a new SD card</a></li><li><a href="hotfixes.html">Fix a bug without reflashing</a></li>
-<li><a href="no-audio.html">Get sound working on a clone</a></li><li><a href="emmc-install.html">Install to built-in storage</a></li>
-<li><a href="december-2026.html">See what changed in December 2026</a></li><li><a href="report.html">Report a problem</a></li></ul>
+<p><a class="btn" href="install.html">Install andr36oid</a> <a class="btn ghost" href="consoles.html">Check your console</a></p></div>
+<div class="device">
+<div class="bezel"><div class="screen" data-os="android">
+<div class="bar"><b id="os">Android</b><span>640 × 480</span></div>
+<ul class="view android"><li>RetroArch</li><li>PPSSPP</li><li>Flycast</li><li>Music</li><li>Files</li><li>Settings</li></ul>
+<ul class="view linux"><li>Game Boy Advance</li><li>Nintendo 64</li><li>PlayStation</li><li>PSP</li><li>Dreamcast</li><li>Ports</li></ul>
+<p id="desc" aria-live="polite">Apps and emulators, built for buttons.</p></div></div>
+<div class="pad">
+<div class="dpad"><button data-move="-3" aria-label="Up"></button><button data-move="-1" aria-label="Left"></button><button data-move="1" aria-label="Right"></button><button data-move="3" aria-label="Down"></button></div>
+<div class="abxy" aria-hidden="true"><i>X</i><i>Y</i><i>A</i><i>B</i></div>
+<span class="stick" aria-hidden="true"></span><button id="start">Start</button><span class="stick" aria-hidden="true"></span>
+</div>
+<div class="seg" role="group" aria-label="Choose what the console shows"><button data-os="android" aria-pressed="true">Android</button><button data-os="linux" aria-pressed="false">Linux games</button></div>
+</div></section>
+<h2>What do you need?</h2><ul class="tasks"><li><a href="install.html"><b>Set up a new card</b><span>Flash andr36oid with the SD flasher</span></a></li><li><a href="hotfixes.html"><b>Apply a hotfix</b><span>Fix a bug without reflashing</span></a></li><li><a href="no-audio.html"><b>Fix silent audio</b><span>Speaker and headphone help for clones</span></a></li><li><a href="emmc-install.html"><b>Install to eMMC</b><span>Boot from built-in storage</span></a></li><li><a href="december-2026.html"><b>See what’s new</b><span>The December 2026 release</span></a></li><li><a href="report.html"><b>Report a problem</b><span>Send logs to the team</span></a></li></ul>
 <p>Questions? Join the <a href="https://t.me/andr36oid">Telegram group</a> or browse the <a href="https://github.com/andr36oid">source code</a>.</p>'''
 (OUT/"index.html").write_text(page("","Home",home))
 (OUT/"search-index.js").write_text("const INDEX="+json.dumps(index,ensure_ascii=False)+";")
