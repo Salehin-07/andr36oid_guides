@@ -95,6 +95,7 @@ def page(slug,title,body):
 <script src="search-index.js"></script><script src="app.js"></script>'''
 
 OUT.mkdir(exist_ok=True)
+for f in ("style.css","app.js"): (OUT/f).write_text((ROOT/"site"/f).read_text())
 index = []
 for i,(g,s,t,(text,source)) in enumerate(PAGES):
     text = re.sub(r"\A\s*# .*\n","",text)
