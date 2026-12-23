@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Report a clone problem | andr36oid docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html">andr36oid</a>
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs">
+<button id="menu" aria-expanded="false">Menu</button><ul id="hits" hidden></ul></header>
+<div class="wrap"><nav><h2>Start</h2><a href="about.html">What is andr36oid</a><a href="install.html">Install</a><a href="consoles.html">Supported consoles</a><a href="flasher.html">SD flasher</a><a href="manual-install.html">Install without the flasher</a><h2>Update</h2><a href="hotfixes.html">Hotfixes</a><a href="upgrade.html">Upgrade an old card</a><a href="december-2026.html">December 2026 release</a><a href="october-2026.html">October 2026 release</a><h2>eMMC</h2><a href="emmc-install.html">Install to eMMC</a><a href="emmc-update.html">Update an eMMC install</a><h2>Fix a problem</h2><a href="no-audio.html">No audio on a clone</a><a href="joystick.html">Inverted joystick</a><a href="performance.html">Games run slowly</a><a href="fps-counter.html">Wrong FPS counter</a><a href="report.html">Report a problem</a><a href="report-clone.html" aria-current=page>Report a clone problem</a><h2>Develop</h2><a href="build.html">Build from source</a><a href="kernel-updates.html">Kernel updates</a><a href="device-trees.html">Device tree vault</a></nav><main><h1>Report a clone problem</h1><p>Reports for consoles that need one of andr36oid's <strong>experimental device trees</strong>:
+R36S clones (the &quot;EE&quot; clones that shipped with EmuELEC, the Soy Sauce boards, K36,
+G80, R36 Max, R36 Ultra and others) and R36S boards the normal files don't fit.</p>
+<p><strong>Support for experimental device trees is very limited.</strong> Nobody on the andr36oid
+team owns these consoles. We can only help if you send everything the issue form
+asks for, above all the boot files of a system that works on your console.
+Reports without those files are closed.</p>
+<p><a href="https://github.com/andr36oid/clone_issue_tracker/issues/new/choose">Open a report</a></p>
+<p>A genuine R36S, R36S Plus, R46H or R50S that has a problem with the normal files
+belongs in the <a href="https://github.com/andr36oid/issue_tracker/issues/new/choose">andr36oid issue tracker</a> instead.</p>
+<h2 id="which-folder-to-try">Which folder to try</h2>
+<p>The BOOT drive of every andr36oid card has the folders <code>Panels</code>, <code>Devices</code> and
+<code>Experimental</code>, each with a <code>README.txt</code> that says which console each folder is
+for and how to copy one by hand. The
+<a href="https://github.com/andr36oid/andr36oid-sdflasher/releases">andr36oid SD Flasher</a>
+does the copying for you when you choose your console and screen.</p>
+<p>After every start andr36oid writes <code>dtb-hint.txt</code> on the BOOT drive, with its
+guess which folder fits your board.</p>
+<p class="src"><a href="https://github.com/andr36oid/clone_issue_tracker">View the source on GitHub</a></p><div class="pager"><a href="report.html">Previous: Report a problem</a><a class="next" href="build.html">Next: Build from source</a></div></main></div>
+<script src="search-index.js"></script><script src="app.js"></script>

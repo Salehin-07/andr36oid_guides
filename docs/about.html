@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>What is andr36oid | andr36oid docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html">andr36oid</a>
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs">
+<button id="menu" aria-expanded="false">Menu</button><ul id="hits" hidden></ul></header>
+<div class="wrap"><nav><h2>Start</h2><a href="about.html" aria-current=page>What is andr36oid</a><a href="install.html">Install</a><a href="consoles.html">Supported consoles</a><a href="flasher.html">SD flasher</a><a href="manual-install.html">Install without the flasher</a><h2>Update</h2><a href="hotfixes.html">Hotfixes</a><a href="upgrade.html">Upgrade an old card</a><a href="december-2026.html">December 2026 release</a><a href="october-2026.html">October 2026 release</a><h2>eMMC</h2><a href="emmc-install.html">Install to eMMC</a><a href="emmc-update.html">Update an eMMC install</a><h2>Fix a problem</h2><a href="no-audio.html">No audio on a clone</a><a href="joystick.html">Inverted joystick</a><a href="performance.html">Games run slowly</a><a href="fps-counter.html">Wrong FPS counter</a><a href="report.html">Report a problem</a><a href="report-clone.html">Report a clone problem</a><h2>Develop</h2><a href="build.html">Build from source</a><a href="kernel-updates.html">Kernel updates</a><a href="device-trees.html">Device tree vault</a></nav><main><h1>What is andr36oid</h1><p><em>Philosophy: Trying to answer the question</em></p>
+<blockquote>
+<p>What if the cheapest handheld on the shelf ran Android, despite redditors claiming the <a href="https://www.reddit.com/r/SBCGaming/s/bsPASTSKY2">juice wasn't worth the squeeze</a>?</p>
+</blockquote>
+<p>andr36oid is a custom Android CFW for the R36S and the whole family of RK3326 clones. It is based on Android 11 (I call it 11.5 - see below) on a 5.10.272 kernel updated to the newest 2026 patches from <a href="https://cip-project.org/">CIP</a>, with the UI reworked for a 640x480 console and its game controls. Many optimizations and modifications have gone into the kernel, UI and systems. Your standard arrangement of emulators that work on this chip come preinstalled, and some of them have received special attention to accelerate them specifically in an Android environment on Cortex A35 CPU cores and our Mali GPU.</p>
+<p>Don't let old posts discourage you from trying this OS. While the start was bumpy for us, andr36oid has grown into a mature OS that I would say is worthy of consideration. I daily drive it for everything, it has been great for me. A lot of the things people usually don't like about Android-based firmware is removed, the system is snappy and boots quite fast. However, if you are a puritan or want the fastest start up possible, and never need to use Android apps or games, the other firmwares for this console and chipset are great. I personally can recommend <a href="https://github.com/djparentx/dArkOSen-R36S">dArkOSen</a> by our friend @djparentx, whose efforts part of this OS, especially the kernel base, are built on. dArkOSen and similar other CFWs can run alongside (&quot;multiboot&quot;) andr36oid.</p>
+<p>We aim to support <strong>any RK3326-based device that can boot an SD card</strong> and at least 1GB of RAM. If yours is not yet supported, open a GitHub issue with boot files that work with any other OS. I will add support for it.</p>
+<p>The R36S and the many panel and board variants of the clones boot from the same image. Only DTBs and other stuff need manual intervention.</p>
+<h3 id="install-via-the-andr36oid-sd-flasher">Install via the <strong><a href="https://github.com/andr36oid/andr36oid_sdflasher/releases/">andr36oid SD flasher</a></strong></h3>
+<h3 id="read-the-guides-wiki">Read the <a href="https://github.com/andr36oid/andr36oid_guides/wiki">guides wiki</a></h3>
+<p>Install should be simple. Download the flasher, put your SD card into a USB microSD writer, and let it write the latest release. Pick the right profile for your console, and if your board is not auto-detected it walks you through choosing one. An existing andr36oid card keeps your games and settings when you update.</p>
+<h2 id="android">Android</h2>
+<p>For all intents and purposes, this is Android 11.<br />
+However, for the Rockchip 5.10 BSP kernel to actually work, some parts from Android 12 have been backported to Android 11.<br />
+I personally call this Android 11.5, because much is based on technology for newer versions, but I decided to stay on 11 deliberately because it still supports nearly everything this SoC could run, but it is also much lighter on RAM than later versions.</p>
+<h2 id="what-works">What works</h2>
+<ul>
+<li>The R36S and it's siblings, and a large and growing list of clones from one image, with per-board panel, DTB and charging profiles</li>
+<li>Performance profiles and overclocking, with a low-voltage warning when a console throttles</li>
+<li>Kernel Tweaks: tune CPU/GPU/stick/charging behaviour per console, export and import profiles</li>
+<li>Custom screen refresh rates, with a safe preview and a smoothness test</li>
+<li>Missing or extra buttons handled per board, with a user-picked Fn stand-in and bindable extras</li>
+<li>Per-stick sensitivity, and RGB stick rings on the consoles that have them</li>
+<li>USB device modes: present the console as a keyboard, gamepad, flash drive, CD-ROM or sound card over a single USB-C cable</li>
+<li>eMMC install for consoles that have internal storage, with backup and restore</li>
+<li>Optional root with Magisk</li>
+<li>Hotfixes applied from the card at boot, with no reflash</li>
+<li>in a future release: <strong>The Subsystem for Linux</strong> (see below)</li>
+</ul>
+<h2 id="andr36oid-subsystem-for-linux">andr36oid Subsystem for Linux</h2>
+<p>andr36oid is not simply a standalone operating system. It is a container platform as well. You can install many of your favourite custom firmwares alongside it:</p>
+<ul>
+<li>ArkOS</li>
+<li>dArkOS</li>
+<li>dArkOSRE</li>
+<li>dArkOSen</li>
+<li>ArkOS4Clones</li>
+<li>dArkOS4Clones</li>
+<li>MustardOS</li>
+<li>Debian with Xorg</li>
+<li>[...]</li>
+</ul>
+<p>It does not matter whether these OSes support your console variant. The andr36oid kernel remains in control the entire time. As long as andr36oid runs, any of these OSes will run. It's simply preference which one you choose.<br />
+For inputs, the kernel exposes a virtual gamepad that pretends to be a P4 R36S, which all of these options support.<br />
+The screen is owned by the kernel, so the OS will go with whatever is presented to it. Switching between Android and a Linux subsystem OS happens in under 30 seconds. You can also start any subsystem OS on boot by default, and holding START during boot will launch you into the subsystem (or Android if you chose the subsystem to be the default).</p>
+<h2 id="what-doesn-t-yet">What doesn't (yet)</h2>
+<ul>
+<li>Found a bug? Tell us in GitHub issues</li>
+</ul>
+<h2 id="help">Help</h2>
+<p>Running into issues? Report a problem via <a href="https://github.com/andr36oid/issue_tracker/issues">GitHub issues</a> and the <a href="https://github.com/andr36oid/clone_issue_tracker/issues">clone issue tracker</a>, or join our <a href="https://t.me/andr36oid">Telegram group</a>.</p>
+<p>Status: public releases are stable daily drivers. some features are beta and marked as such.</p>
+<h2 id="links">Links</h2>
+<p>Official sister project to <a href="https://github.com/haretic">haretic</a>, a custom OS for the rabbit r1.</p>
+<p class="src"><a href="https://github.com/andr36oid/.github">View the source on GitHub</a></p><div class="pager"><a class="next" href="install.html">Next: Install</a></div></main></div>
+<script src="search-index.js"></script><script src="app.js"></script>

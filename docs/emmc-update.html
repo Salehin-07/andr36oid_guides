@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Update an eMMC install | andr36oid docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html">andr36oid</a>
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs">
+<button id="menu" aria-expanded="false">Menu</button><ul id="hits" hidden></ul></header>
+<div class="wrap"><nav><h2>Start</h2><a href="about.html">What is andr36oid</a><a href="install.html">Install</a><a href="consoles.html">Supported consoles</a><a href="flasher.html">SD flasher</a><a href="manual-install.html">Install without the flasher</a><h2>Update</h2><a href="hotfixes.html">Hotfixes</a><a href="upgrade.html">Upgrade an old card</a><a href="december-2026.html">December 2026 release</a><a href="october-2026.html">October 2026 release</a><h2>eMMC</h2><a href="emmc-install.html">Install to eMMC</a><a href="emmc-update.html" aria-current=page>Update an eMMC install</a><h2>Fix a problem</h2><a href="no-audio.html">No audio on a clone</a><a href="joystick.html">Inverted joystick</a><a href="performance.html">Games run slowly</a><a href="fps-counter.html">Wrong FPS counter</a><a href="report.html">Report a problem</a><a href="report-clone.html">Report a clone problem</a><h2>Develop</h2><a href="build.html">Build from source</a><a href="kernel-updates.html">Kernel updates</a><a href="device-trees.html">Device tree vault</a></nav><main><h1>Update an eMMC install</h1><h3 id="if-you-chose-to-save-the-data-partition-to-emmc">If you chose to save the data partition to eMMC:</h3>
+<p>Flash a regular andr36oid SD card. Insert it into the OS slot. Go through the initial setup process if you need to, then enable eMMC in Kernel Tweaks.</p>
+<p>Open the eMMC Installer. It will detect the eMMC already contains Android, and offer you to update it with the build that is on the SD card.</p>
+<p>It might detect that you have no backup of the eMMC on the card you flashed. In this case, you can adopt the eMMC install to the andr36oid install you are updating with. This poses no danger and is reversible.</p>
+<h3 id="if-you-chose-to-keep-system-on-emmc-and-android-userdata-on-sd-card">If you chose to keep system on eMMC and Android userdata on SD card:</h3>
+<p>Simply update the andr36oid datacard as if it were a normal install of andr36oid. The flasher will make the SD card bootable again, and on the next start, andr36oid boots from the SD card again. Then, head into Settings &gt; System &gt; Advanced &gt; eMMC Installer, and update the eMMC installation from there.</p>
+<p class="src"><a href="https://github.com/andr36oid/andr36oid_guides/wiki/Updating-an-eMMC-installation-of-andr36oid">View the source on GitHub</a></p><div class="pager"><a href="emmc-install.html">Previous: Install to eMMC</a><a class="next" href="no-audio.html">Next: No audio on a clone</a></div></main></div>
+<script src="search-index.js"></script><script src="app.js"></script>

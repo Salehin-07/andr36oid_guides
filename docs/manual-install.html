@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Install without the flasher | andr36oid docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html">andr36oid</a>
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs">
+<button id="menu" aria-expanded="false">Menu</button><ul id="hits" hidden></ul></header>
+<div class="wrap"><nav><h2>Start</h2><a href="about.html">What is andr36oid</a><a href="install.html">Install</a><a href="consoles.html">Supported consoles</a><a href="flasher.html">SD flasher</a><a href="manual-install.html" aria-current=page>Install without the flasher</a><h2>Update</h2><a href="hotfixes.html">Hotfixes</a><a href="upgrade.html">Upgrade an old card</a><a href="december-2026.html">December 2026 release</a><a href="october-2026.html">October 2026 release</a><h2>eMMC</h2><a href="emmc-install.html">Install to eMMC</a><a href="emmc-update.html">Update an eMMC install</a><h2>Fix a problem</h2><a href="no-audio.html">No audio on a clone</a><a href="joystick.html">Inverted joystick</a><a href="performance.html">Games run slowly</a><a href="fps-counter.html">Wrong FPS counter</a><a href="report.html">Report a problem</a><a href="report-clone.html">Report a clone problem</a><h2>Develop</h2><a href="build.html">Build from source</a><a href="kernel-updates.html">Kernel updates</a><a href="device-trees.html">Device tree vault</a></nav><main><h1>Install without the flasher</h1><p><strong>Short answer:</strong> Please use the official flasher!</p>
+<p><strong>Long answer:</strong></p>
+<p>You can manually do what the flasher does.</p>
+<ul>
+<li>After writing the image with the tool of your choosing, open the BOOT partition on the card.</li>
+<li>Create ONE of these two files:
+<ul>
+<li><code>.noroms</code> - don't create &quot;EASYROMS&quot;</li>
+<li><code>userdata-size.txt</code> - put in here the amount of storage to allocate to Android's data partition in GiB (e.g. &quot;32&quot;). The rest goes to EASYROMS.</li>
+</ul>
+</li>
+<li>Copy over the correct DTB files for your console into the root of the boot partition, including a splash screen image matching your screen resolution.</li>
+<li>Eject and boot the andr36oid card.</li>
+</ul>
+<p class="src"><a href="https://github.com/andr36oid/andr36oid_guides/wiki/Installing-without-using-the-official-flasher">View the source on GitHub</a></p><div class="pager"><a href="flasher.html">Previous: SD flasher</a><a class="next" href="hotfixes.html">Next: Hotfixes</a></div></main></div>
+<script src="search-index.js"></script><script src="app.js"></script>
